@@ -48,8 +48,8 @@ if (model) {
   lines.push(`  오케스트레이터(당신) : 프로젝트 기본값 = ${model} (effort: ${effort || '기본값'})`);
   lines.push(`                          지금 세션에 바로 적용하려면 /model ${model} 직접 입력`);
 } else {
-  lines.push('  오케스트레이터(당신) : 아직 미설정 -> /orchestrator-model 로 Opus/Fable5 중 선택');
-  lines.push('                          (또는 직접 /model opus 나 /model fable)');
+  lines.push('  오케스트레이터(당신) : 아직 미설정 -> /orchestrator-model 로 Opus 5/Fable 5 중 선택');
+  lines.push('                          (또는 직접 /model claude-opus-5 나 /model claude-fable-5)');
 }
 
 lines.push('  reasoner              : Opus 5 고정 서브에이전트 (어려운 디버깅 / 알고리즘·아키텍처 설계)');

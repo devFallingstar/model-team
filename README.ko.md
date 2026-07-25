@@ -39,7 +39,7 @@ Sonnet 에이전트가 기계적인 작업을, Opus 리뷰어가 커밋 전 검�
 
 | 역할 | 모델 | 담당 |
 |---|---|---|
-| **오케스트레이터** (메인 세션) | **Opus 4.8** 또는 **Fable 5** — 선택 (`/orchestrator-model`) | 계획·분배·종합 **만**. 직접 구현하지 않음. |
+| **오케스트레이터** (메인 세션) | **Opus 5** 또는 **Fable 5** — 선택 (`/orchestrator-model`) | 계획·분배·종합 **만**. 직접 구현하지 않음. |
 | `reasoner` 서브에이전트 | Opus 5 고정 (`model: claude-opus-5`, `effort: max`) | 어려운 디버깅, 알고리즘·아키텍처 설계, "왜 이렇게 동작하는가" 규명. |
 | `worker` 서브에이전트 | Sonnet 고정 (`model: sonnet`, `effort: medium`) | 보일러플레이트, 테스트, 포맷팅/린트, 반복 수정, 지시가 명확한 단순 수정. |
 | `reviewer` 서브에이전트 | Opus 고정 (`model: opus`, `effort: high`), 읽기 전용 | 커밋 전 완성된 diff 검토 — 정확성·엣지케이스·보안. 문제만 반환하고 수정은 오케스트레이터가 reasoner/worker에게 라우팅. |
@@ -168,25 +168,27 @@ worker한테 이 함수들에 대한 테스트 스켈레톤 만들어달라고 �
 
 ---
 
-## 오케스트레이터 모델 선택: Opus vs Fable 5
+## 오케스트레이터 모델 선택: Opus 5 vs Fable 5
 
 ```
 /orchestrator-model            # 비교표를 보여주고 물어봄
-/orchestrator-model opus       # 상시 사용 기본값; 비용·사용량 기준선
-/orchestrator-model fable      # 초장기·모호한 자율 작업 전용
+/orchestrator-model opus       # Opus 5 — 상시 사용 기본값; 비용·사용량 기준선
+/orchestrator-model fable      # Fable 5 — 초장기·모호한 자율 작업 전용
 ```
 
-|  | Opus 4.8 | Fable 5 |
+|  | Opus 5 | Fable 5 |
 |---|---|---|
-| 성격 | 상시 사용 가능한 최상위 안정 모델 | Opus보다 상위 등급, 장시간·모호한 문제 전용 |
-| 비용 | 기준 | Opus의 약 2배, 사용량 소진도 약 2배 빠름 |
-| Thinking | effort로 조절 | 항상 켜짐 (끌 수 없음) |
+| 성격 | 새 기본 최상위 모델 — Fable 5에 근접한 성능을 절반 가격에 | 가장 높은 성능, 장시간·모호한 문제 전용 |
+| 비용 | $5/$25 MTok 기준 | Opus의 2배 ($10/$50 MTok), 사용량 소진도 약 2배 빠름 |
+| Thinking | effort로 조절 (xhigh/max에서는 끌 수 없음) | 항상 켜짐 (끌 수 없음) |
 | 적합한 경우 | 대부분의 코딩/디버깅/설계 작업 | 목표만 주면 스스로 조사·계획·검증까지 하는 장시간 자율 작업 |
-| 주의 | — | 보안/생물학 관련 내용 감지 시 자동으로 Opus로 폴백될 수 있음 (`/model fable`로 복귀) |
+| 주의 | — | 보안/생물학 관련 내용 감지 시 자동으로 Opus로 폴백될 수 있음 (`/model claude-fable-5`로 복귀) |
 
-선택은 프로젝트의 `.claude/settings.local.json`(`model` + `effortLevel`)에 저장되어
-**다음 세션부터** 적용됩니다. 지금 세션에 즉시 적용하려면 직접 `/model opus` 또는
-`/model fable`을 입력하세요.
+선택은 프로젝트의 `.claude/settings.local.json`에 명시 ID(`claude-opus-5` /
+`claude-fable-5`)와 `effortLevel`로 저장되어 **다음 세션부터** 적용됩니다. 별칭
+대신 명시 ID를 저장하는 이유는, `opus` 별칭이 Claude Code 버전에 따라 구버전
+Opus를 가리킬 수 있기 때문입니다. 지금 세션에 즉시 적용하려면 직접
+`/model claude-opus-5` 또는 `/model claude-fable-5`를 입력하세요.
 
 > **effort 관련 참고:** 설정의 `effortLevel`은 `low` / `medium` / `high` / `xhigh`만
 > 저장할 수 있습니다. **`max`는 저장할 수 없고 세션 안에서만 동작합니다.** 정말

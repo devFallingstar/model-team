@@ -41,7 +41,7 @@ it can't handle. **MMT gives each kind of work to the model that fits it.**
 
 | Role | Model | Responsibility |
 |---|---|---|
-| **Orchestrator** (main session) | **Opus 4.8** or **Fable 5** — you choose (`/orchestrator-model`) | Planning, delegation, and synthesis **only**. Does not implement. |
+| **Orchestrator** (main session) | **Opus 5** or **Fable 5** — you choose (`/orchestrator-model`) | Planning, delegation, and synthesis **only**. Does not implement. |
 | `reasoner` subagent | Opus 5, pinned (`model: claude-opus-5`, `effort: max`) | Hard debugging, algorithm & architecture design, "why does this happen" questions. |
 | `worker` subagent | Sonnet, fixed (`model: sonnet`, `effort: medium`) | Boilerplate, tests, formatting/lint, repetitive edits, simple well-specified fixes. |
 | `reviewer` subagent | Opus, fixed (`model: opus`, `effort: high`), read-only | Reviews a finished diff before commit — correctness, edge cases, security. Returns problems only; the orchestrator routes the fixes back to reasoner/worker. |
@@ -173,25 +173,27 @@ pin a specific Codex model, and `MMT_CODEX_BIN` if the binary is not on `PATH`.
 
 ---
 
-## Choosing the orchestrator model: Opus vs Fable 5
+## Choosing the orchestrator model: Opus 5 vs Fable 5
 
 ```
 /orchestrator-model            # shows a comparison and asks
-/orchestrator-model opus       # everyday default; baseline cost & usage
-/orchestrator-model fable      # long-horizon / ambiguous autonomous work only
+/orchestrator-model opus       # Opus 5 — everyday default; baseline cost & usage
+/orchestrator-model fable      # Fable 5 — long-horizon / ambiguous autonomous work only
 ```
 
-|  | Opus 4.8 | Fable 5 |
+|  | Opus 5 | Fable 5 |
 |---|---|---|
-| Character | Always-available top-tier stable model | A tier above Opus; for very long / ambiguous problems |
-| Cost | Baseline | ~2× Opus, and burns usage ~2× faster |
-| Thinking | Adjustable via effort | Always on (cannot be disabled) |
+| Character | The new default top-tier model — near-Fable capability at half the price | Highest capability; for very long / ambiguous problems |
+| Cost | $5/$25 MTok baseline | 2× Opus ($10/$50 MTok), and burns usage ~2× faster |
+| Thinking | Adjustable via effort (cannot be disabled at xhigh/max) | Always on (cannot be disabled) |
 | Best for | Most coding / debugging / design work | Long autonomous tasks — hand it a goal and let it research, plan, and verify by itself |
-| Note | — | May auto-fall back to Opus if safety-classified content is detected (`/model fable` to return) |
+| Note | — | May auto-fall back to Opus if safety-classified content is detected (`/model claude-fable-5` to return) |
 
-Your choice is saved to the project's `.claude/settings.local.json` (`model` +
-`effortLevel`) and applies **from the next session onward**. To apply it immediately in
-the *current* session, type `/model opus` or `/model fable` yourself.
+Your choice is saved to the project's `.claude/settings.local.json` as an explicit
+model ID (`claude-opus-5` / `claude-fable-5`) plus `effortLevel`, and applies **from
+the next session onward**. Explicit IDs are used because the `opus` alias can point
+to an older Opus depending on your Claude Code version. To apply immediately in the
+*current* session, type `/model claude-opus-5` or `/model claude-fable-5` yourself.
 
 > **Note on effort:** `effortLevel` in settings accepts `low` / `medium` / `high` /
 > `xhigh` — **not `max`**, which works only within a session. For a single very hard

@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-07-25
+
+### Changed
+
+- 오케스트레이터 선택지를 **Opus 4.8 → Opus 5**로 교체 — `/orchestrator-model`이 이제 Opus 5(`claude-opus-5`, $5/$25 MTok으로 4.8과 동일 가격) 또는 Fable 5 중에서 선택.
+- `/orchestrator-model`이 별칭(`opus`/`fable`) 대신 **명시 ID**(`claude-opus-5`/`claude-fable-5`)를 저장하도록 변경 — 별칭이 구버전 Opus를 가리키는 Claude Code 환경에서도 Opus 5를 보장. effort 저장값은 유지 (opus→xhigh, fable→high; Opus 5는 5개 effort 레벨 전부 지원 확인).
+- `/team-status`가 구설정 값(`opus` 별칭, `claude-opus-4-8`)을 감지하면 갱신을 권장하도록 안내 추가.
+- README/스킬/훅/마켓플레이스 설명의 오케스트레이터 비교표를 Opus 5 기준으로 갱신 (가격·thinking 제약 포함).
+
 ## [1.2.1] - 2026-07-25
 
 ### Changed

@@ -8,7 +8,7 @@
     {
       "name": "multi-model-team",
       "source": "./",
-      "description": "Fable5 오케스트레이터 + Opus reasoner + Sonnet worker 멀티모델 팀 구성"
+      "description": "Opus 5/Fable 5 오케스트레이터 + Opus 5 reasoner + Sonnet worker + Codex 교차 위임 멀티모델 팀 구성"
     }
   ]
 }

@@ -11,7 +11,10 @@ allowed-tools: Read, Bash
 프로젝트 루트의 `.claude/settings.local.json`을 읽으세요.
 
 - 파일이 있으면 `model`과 `effortLevel` 값을 확인합니다.
-  - `model`이 `opus`이면 "Opus 4.8", `fable`이면 "Fable 5"로 풀어서 표시하세요.
+  - `model`이 `claude-opus-5`이면 "Opus 5", `claude-fable-5` 또는 `fable`이면
+    "Fable 5"로 풀어서 표시하세요. 구버전 값인 `opus`(별칭)나 `claude-opus-4-8`이
+    저장되어 있으면 "Opus 4.8 (구설정 — /orchestrator-model 로 Opus 5 갱신 권장)"으로
+    표시하세요.
   - 두 필드 중 하나라도 없으면 "미설정"으로 표시하세요.
 - 파일이 없거나 두 필드가 모두 없으면: 오케스트레이터 기본값이 아직 설정되지
   않았다고 안내하고, `/orchestrator-model`로 설정할 수 있다고 알려주세요.
@@ -26,7 +29,7 @@ allowed-tools: Read, Bash
 
 | 역할 | 모델 | effort | 용도 |
 |---|---|---|---|
-| 오케스트레이터 (메인 세션) | 1단계에서 읽은 값 (Opus 4.8 / Fable 5) | 1단계에서 읽은 값 | 계획·분배·종합 전담, 직접 구현 안 함 |
+| 오케스트레이터 (메인 세션) | 1단계에서 읽은 값 (Opus 5 / Fable 5) | 1단계에서 읽은 값 | 계획·분배·종합 전담, 직접 구현 안 함 |
 | reasoner | Opus 5 (`claude-opus-5` 고정) | max | 근본 원인 분석, 알고리즘/아키텍처 설계, 트레이드오프 판단 |
 | worker | Sonnet | medium | 보일러플레이트, 테스트, 포맷팅, 결정된 패턴 반복 적용 |
 | reviewer | Opus | high | 커밋 전 diff/설계 검토 (읽기 전용, 문제만 반환) |
