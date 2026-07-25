@@ -27,7 +27,7 @@ allowed-tools: Read, Bash
 | 역할 | 모델 | effort | 용도 |
 |---|---|---|---|
 | 오케스트레이터 (메인 세션) | 1단계에서 읽은 값 (Opus 4.8 / Fable 5) | 1단계에서 읽은 값 | 계획·분배·종합 전담, 직접 구현 안 함 |
-| reasoner | Opus | max | 근본 원인 분석, 알고리즘/아키텍처 설계, 트레이드오프 판단 |
+| reasoner | Opus 5 (`claude-opus-5` 고정) | max | 근본 원인 분석, 알고리즘/아키텍처 설계, 트레이드오프 판단 |
 | worker | Sonnet | medium | 보일러플레이트, 테스트, 포맷팅, 결정된 패턴 반복 적용 |
 | reviewer | Opus | high | 커밋 전 diff/설계 검토 (읽기 전용, 문제만 반환) |
 | codex-worker | OpenAI Codex CLI | — | worker와 같은 작업을 Codex로 실행 (workspace-write 샌드박스) |

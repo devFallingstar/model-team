@@ -8,7 +8,7 @@ description: >
   "일단 짜보고 고치자"가 아니라 "왜 이렇게 동작하는가"를 먼저 규명해야 하는
   모든 작업은 worker가 아니라 이 agent로 보내세요.
 tools: Read, Edit, Write, Bash, Grep, Glob
-model: opus
+model: claude-opus-5
 effort: max
 ---
 

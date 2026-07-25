@@ -42,7 +42,7 @@ it can't handle. **MMT gives each kind of work to the model that fits it.**
 | Role | Model | Responsibility |
 |---|---|---|
 | **Orchestrator** (main session) | **Opus 4.8** or **Fable 5** — you choose (`/orchestrator-model`) | Planning, delegation, and synthesis **only**. Does not implement. |
-| `reasoner` subagent | Opus, fixed (`model: opus`, `effort: max`) | Hard debugging, algorithm & architecture design, "why does this happen" questions. |
+| `reasoner` subagent | Opus 5, pinned (`model: claude-opus-5`, `effort: max`) | Hard debugging, algorithm & architecture design, "why does this happen" questions. |
 | `worker` subagent | Sonnet, fixed (`model: sonnet`, `effort: medium`) | Boilerplate, tests, formatting/lint, repetitive edits, simple well-specified fixes. |
 | `reviewer` subagent | Opus, fixed (`model: opus`, `effort: high`), read-only | Reviews a finished diff before commit — correctness, edge cases, security. Returns problems only; the orchestrator routes the fixes back to reasoner/worker. |
 | `codex-worker` subagent | **OpenAI Codex CLI** (`workspace-write` sandbox) | The same mechanical work as `worker`, executed by a different model family. Opt-in. |
@@ -207,7 +207,7 @@ multi-model-team/
 │   ├── plugin.json          # plugin metadata
 │   └── marketplace.json     # self-referencing marketplace for local install
 ├── agents/
-│   ├── reasoner.md       # model: opus, effort: max
+│   ├── reasoner.md       # model: claude-opus-5, effort: max
 │   ├── worker.md         # model: sonnet, effort: medium
 │   ├── reviewer.md       # model: opus, effort: high, read-only
 │   ├── codex-worker.md   # drives `codex exec` (workspace-write)

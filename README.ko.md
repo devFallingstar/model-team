@@ -40,7 +40,7 @@ Sonnet 에이전트가 기계적인 작업을, Opus 리뷰어가 커밋 전 검�
 | 역할 | 모델 | 담당 |
 |---|---|---|
 | **오케스트레이터** (메인 세션) | **Opus 4.8** 또는 **Fable 5** — 선택 (`/orchestrator-model`) | 계획·분배·종합 **만**. 직접 구현하지 않음. |
-| `reasoner` 서브에이전트 | Opus 고정 (`model: opus`, `effort: max`) | 어려운 디버깅, 알고리즘·아키텍처 설계, "왜 이렇게 동작하는가" 규명. |
+| `reasoner` 서브에이전트 | Opus 5 고정 (`model: claude-opus-5`, `effort: max`) | 어려운 디버깅, 알고리즘·아키텍처 설계, "왜 이렇게 동작하는가" 규명. |
 | `worker` 서브에이전트 | Sonnet 고정 (`model: sonnet`, `effort: medium`) | 보일러플레이트, 테스트, 포맷팅/린트, 반복 수정, 지시가 명확한 단순 수정. |
 | `reviewer` 서브에이전트 | Opus 고정 (`model: opus`, `effort: high`), 읽기 전용 | 커밋 전 완성된 diff 검토 — 정확성·엣지케이스·보안. 문제만 반환하고 수정은 오케스트레이터가 reasoner/worker에게 라우팅. |
 | `codex-worker` 서브에이전트 | **OpenAI Codex CLI** (`workspace-write` 샌드박스) | worker와 같은 기계적인 작업을 다른 모델 계열로 실행. 선택적(opt-in). |
@@ -202,7 +202,7 @@ multi-model-team/
 │   ├── plugin.json          # 플러그인 메타데이터
 │   └── marketplace.json     # 로컬 설치용 self-reference 마켓플레이스
 ├── agents/
-│   ├── reasoner.md       # model: opus, effort: max
+│   ├── reasoner.md       # model: claude-opus-5, effort: max
 │   ├── worker.md         # model: sonnet, effort: medium
 │   ├── reviewer.md       # model: opus, effort: high, 읽기 전용
 │   ├── codex-worker.md   # `codex exec` 구동 (workspace-write)

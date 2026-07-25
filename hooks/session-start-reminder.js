@@ -52,7 +52,7 @@ if (model) {
   lines.push('                          (또는 직접 /model opus 나 /model fable)');
 }
 
-lines.push('  reasoner              : Opus 고정 서브에이전트 (어려운 디버깅 / 알고리즘·아키텍처 설계)');
+lines.push('  reasoner              : Opus 5 고정 서브에이전트 (어려운 디버깅 / 알고리즘·아키텍처 설계)');
 lines.push('  worker                : Sonnet 고정 서브에이전트 (보일러플레이트 / 테스트 / 포맷팅 / 단순 수정)');
 lines.push('  reviewer              : Opus 고정 읽기 전용 서브에이전트 (커밋 전 diff 검토 — 정확성/엣지케이스/보안)');
 

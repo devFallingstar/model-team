@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1] - 2026-07-25
+
+### Changed
+
+- reasoner의 모델을 `opus` 별칭에서 `claude-opus-5` 명시 ID로 변경 — 2026-07-24 출시된 Claude Opus 5에 고정. 별칭이 구버전(4.8)을 가리키는 Claude Code 환경에서도 항상 Opus 5를 사용한다. (가격은 4.8과 동일: $5/$25 MTok)
+- 문서/훅/팀 표의 reasoner 모델 표기를 Opus 5로 갱신.
+
 ## [1.2.0] - 2026-07-10
 
 ### Added
