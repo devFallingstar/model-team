@@ -7,9 +7,10 @@
 **Read this in other languages: [English](README.md) · [한국어](README.ko.md)**
 
 > A Claude Code plugin that splits work across a **team of models** — a high-level
-> orchestrator plans and delegates, an Opus specialist does the hard reasoning,
+> orchestrator plans and delegates, an Opus 5 specialist does the hard reasoning,
 > a Sonnet worker handles the mechanical work, and an Opus reviewer checks the result
-> before commit. Right model for the right job.
+> before commit. Optionally, the OpenAI Codex CLI joins as a cross-model worker and
+> reviewer. Right model for the right job.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-plugin-5A67D8)
@@ -19,9 +20,10 @@
 ## What is MMT?
 
 **MMT (Multi Model Team)** is a Claude Code plugin that turns one session into a team
-of models: an orchestrator plans and delegates, an Opus agent handles hard reasoning,
+of models: an orchestrator plans and delegates, an Opus 5 agent handles hard reasoning,
 a Sonnet agent handles mechanical work, and an Opus reviewer checks finished work
-before commit.
+before commit. If the OpenAI Codex CLI is installed, two more agents let you route the
+same worker/reviewer jobs to a different model family for cross-checking.
 
 It exists because a single model doing everything overpays somewhere: a top-tier model
 wastes expensive tokens on boilerplate, or a cheap model makes architecture decisions
@@ -29,7 +31,7 @@ it can't handle. **MMT gives each kind of work to the model that fits it.**
 
 | Benefit | How MMT delivers it |
 |---|---|
-| 💸 **Lower cost, same quality** | Sonnet (`worker`) handles boilerplate, tests, and formatting. Opus at `max` effort (`reasoner`) handles only the genuinely hard reasoning. |
+| 💸 **Lower cost, same quality** | Sonnet (`worker`) handles boilerplate, tests, and formatting. Opus 5 at `max` effort (`reasoner`) handles only the genuinely hard reasoning. |
 | 🧠 **Better decisions on hard problems** | Debugging, algorithm design, and architecture decisions always go to a dedicated max-effort Opus agent. |
 | 🎛️ **The orchestrator stays high-level** | The main session only **plans, delegates, and combines results**, so its context stays clean. |
 | ⚡ **Parallel throughput** | Independent subtasks run at the same time (e.g. `reasoner` designs an algorithm while `worker` scaffolds the tests). |
@@ -154,7 +156,7 @@ Add `--plan-only` to stop after the plan for your approval before any delegation
   the orchestrator sends that specific point to `reasoner` to adjudicate rather than
   picking a side.
 
-You can also delegate in natural language: *"codex-reviewer한테 이 diff 검토시켜줘."*
+You can also delegate in natural language: *"Have codex-reviewer look over this diff."*
 
 Both Codex agents are drivers, not implementers. They hand a self-contained spec to
 `codex exec`, then **independently verify** what came back — re-reading the changed
@@ -228,7 +230,7 @@ multi-model-team/
 ├── evals/                    # provisional `claude plugin eval` suite
 ├── .github/                  # CI workflow
 ├── LICENSE
-├── README.md
+├── README.md / README.ko.md
 └── CHANGELOG.md
 ```
 

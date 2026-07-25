@@ -7,8 +7,9 @@
 **다른 언어로 보기: [English](README.md) · [한국어](README.ko.md)**
 
 > 작업을 **모델들의 팀**에게 나눠 맡기는 Claude Code 플러그인 — 오케스트레이터는
-> 계획과 분배를, Opus 전문가가 어려운 추론을, Sonnet 워커가 기계적인 작업을,
-> Opus 리뷰어가 커밋 전 결과 검토를 담당합니다. 알맞은 모델에게 알맞은 일을.
+> 계획과 분배를, Opus 5 전문가가 어려운 추론을, Sonnet 워커가 기계적인 작업을,
+> Opus 리뷰어가 커밋 전 결과 검토를 담당합니다. 필요하면 OpenAI Codex CLI가
+> 교차 검증용 워커·리뷰어로 합류합니다. 알맞은 모델에게 알맞은 일을.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-plugin-5A67D8)
@@ -18,16 +19,18 @@
 ## MMT란?
 
 **MMT(Multi Model Team)** 는 하나의 세션을 모델들의 팀으로 바꾸는 Claude Code
-플러그인입니다. 오케스트레이터가 계획과 분배를 맡고, Opus 에이전트가 어려운 추론을,
+플러그인입니다. 오케스트레이터가 계획과 분배를 맡고, Opus 5 에이전트가 어려운 추론을,
 Sonnet 에이전트가 기계적인 작업을, Opus 리뷰어가 커밋 전 검토를 담당합니다.
+OpenAI Codex CLI가 설치돼 있다면 에이전트 둘을 더 쓸 수 있습니다. 같은 워커/리뷰어
+작업을 다른 모델 계열로 돌려 교차 검증하는 역할입니다.
 
 이런 구조가 필요한 이유: 모델 하나가 모든 작업을 처리하면 어딘가에서 손해를 봅니다.
 최상위 모델이 단순한 보일러플레이트에 비싼 토큰을 쓰거나, 저렴한 모델이 감당 못 할
-아키텍처 결정을 내리는 식이죠. **MMT는 작업 종류마다 맞는 모델을 배정합니다.**
+아키텍처 결정을 내리는 식입니다. **MMT는 작업 종류마다 맞는 모델을 배정합니다.**
 
 | 이점 | MMT가 제공하는 방식 |
 |---|---|
-| 💸 **같은 품질, 더 낮은 비용** | 보일러플레이트·테스트·포맷팅은 Sonnet(`worker`)이, 진짜 어려운 추론만 Opus `max` effort(`reasoner`)가 맡습니다. 단순 수정에 비싼 요금을 낼 일이 없어집니다. |
+| 💸 **같은 품질, 더 낮은 비용** | 보일러플레이트·테스트·포맷팅은 Sonnet(`worker`)이, 진짜 어려운 추론만 Opus 5 `max` effort(`reasoner`)가 맡습니다. 단순 수정에 비싼 요금을 낼 일이 없어집니다. |
 | 🧠 **어려운 문제에서 더 나은 판단** | 디버깅, 알고리즘 설계, 아키텍처 결정은 항상 max-effort Opus 전용 에이전트가 처리합니다. |
 | 🎛️ **오케스트레이터는 상위 시점 유지** | 메인 세션은 **계획·분배·종합**만 맡아 컨텍스트가 깔끔하게 유지됩니다. |
 | ⚡ **병렬 처리량** | 독립적인 하위 작업은 동시에 진행됩니다 (예: `reasoner`가 알고리즘을 설계하는 동안 `worker`가 테스트 뼈대를 준비). |
@@ -47,7 +50,7 @@ Sonnet 에이전트가 기계적인 작업을, Opus 리뷰어가 커밋 전 검�
 | `codex-reviewer` 서브에이전트 | **OpenAI Codex CLI** (`read-only` 샌드박스) | reviewer와 같은 커밋 전 검토를 다른 모델 계열로 실행. 교차 리뷰용. 선택적(opt-in). |
 
 **역할 분리 규칙**은 `orchestration-protocol` 스킬이 강제합니다. 코딩/설계/디버깅
-요청에서 자동으로 트리거되어, 오케스트레이터가 직접 작업하지 않고 위임하도록 합니다.
+요청에서 자동으로 트리거되어 오케스트레이터가 직접 작업하지 않고 위임하도록 합니다.
 
 ---
 
@@ -104,7 +107,7 @@ npm install -g @openai/codex
 codex login
 ```
 
-`/team-status`가 CLI 설치 여부를 확인해 알려주고, 세션 시작 배너에도 미설치 시
+`/team-status`가 CLI 설치 여부를 확인해 알려주고 세션 시작 배너에도 미설치 시
 `비활성`으로 표시됩니다. Codex가 없어도 MMT의 나머지 기능은 그대로 동작합니다.
 
 ---
@@ -113,7 +116,7 @@ codex login
 
 ### 자연어로 요청
 
-`orchestration-protocol` 스킬이 스스로 트리거되지만, 명시적으로 위임할 수도 있습니다:
+`orchestration-protocol` 스킬이 스스로 트리거되지만 명시적으로 위임할 수도 있습니다:
 
 ```
 reasoner에게 이 레이스 컨디션의 근본 원인을 분석하게 해줘.
@@ -145,13 +148,13 @@ worker한테 이 함수들에 대한 테스트 스켈레톤 만들어달라고 �
 
 - `--codex` — 기계적인 하위 작업을 `codex-worker`에게, 검토 단계를 `codex-reviewer`에게
   보냅니다. 추론이 필요한 작업은 그대로 `reasoner`가 맡습니다.
-- `--cross-review` — 같은 diff에 대해 `reviewer`(Opus)와 `codex-reviewer`(Codex)를
+- `--cross-review` — 같은 diff를 두고 `reviewer`(Opus)와 `codex-reviewer`(Codex)를
   **병렬로** 돌리고 지적사항의 합집합을 보고합니다. 두 리뷰가 충돌하는 지점은 임의로
   한쪽을 고르지 않고 그 부분만 `reasoner`에게 판정시킵니다.
 
 자연어로도 됩니다: *"codex-reviewer한테 이 diff 검토시켜줘."*
 
-두 Codex 에이전트는 **구현자가 아니라 드라이버**입니다. 자기 완결적인 스펙을
+두 Codex 에이전트는 **구현자가 아니라 드라이버**입니다. 그 자체로 완결된 스펙을
 `codex exec`에 넘긴 뒤, 돌아온 결과를 **독립적으로 검증**합니다 — 변경된 파일을 다시
 읽고, 테스트를 직접 돌려보고, 소스에서 뒷받침되지 않는 리뷰 지적은 버립니다. Codex가
 "테스트 통과했다"고 말해도 그대로 믿지 않습니다.
@@ -161,9 +164,9 @@ worker한테 이 함수들에 대한 테스트 스켈레톤 만들어달라고 �
 모델을 고정하려면 `MMT_CODEX_MODEL`(또는 `MMT_CODEX_WORKER_MODEL` /
 `MMT_CODEX_REVIEWER_MODEL`), 실행 파일이 `PATH`에 없으면 `MMT_CODEX_BIN`을 쓰세요.
 
-> **읽기 전용 보장에 관한 주의:** `reviewer`(Opus)는 아예 `Bash`가 없어서 무엇도
-> 변경할 수 없습니다. 반면 `codex-reviewer`는 Codex CLI를 실행해야 해서 `Bash`가
-> 필요하므로, 읽기 전용 보장이 도구 허용목록이 아니라 **Codex 자체 샌드박스 + 지시문**에서
+> **읽기 전용 보장 주의:** `reviewer`(Opus)는 아예 `Bash`가 없어서 무엇도
+> 변경할 수 없습니다. 반면 `codex-reviewer`는 Codex CLI를 실행해야 하므로 `Bash`가
+> 필요합니다. 읽기 전용 보장은 도구 허용목록이 아니라 **Codex 자체 샌드박스 + 지시문**에서
 > 나옵니다. 강한 보장이 필요하면 `reviewer`를 쓰세요.
 
 ---
@@ -186,11 +189,11 @@ worker한테 이 함수들에 대한 테스트 스켈레톤 만들어달라고 �
 
 선택은 프로젝트의 `.claude/settings.local.json`에 명시 ID(`claude-opus-5` /
 `claude-fable-5`)와 `effortLevel`로 저장되어 **다음 세션부터** 적용됩니다. 별칭
-대신 명시 ID를 저장하는 이유는, `opus` 별칭이 Claude Code 버전에 따라 구버전
+대신 명시 ID를 저장하는 이유는 `opus` 별칭이 Claude Code 버전에 따라 구버전
 Opus를 가리킬 수 있기 때문입니다. 지금 세션에 즉시 적용하려면 직접
 `/model claude-opus-5` 또는 `/model claude-fable-5`를 입력하세요.
 
-> **effort 관련 참고:** 설정의 `effortLevel`은 `low` / `medium` / `high` / `xhigh`만
+> **effort 참고:** 설정의 `effortLevel`은 `low` / `medium` / `high` / `xhigh`만
 > 저장할 수 있습니다. **`max`는 저장할 수 없고 세션 안에서만 동작합니다.** 정말
 > 어려운 작업에는 세션 중에 `/effort max`를 직접 입력하세요.
 
@@ -223,7 +226,7 @@ multi-model-team/
 ├── evals/                    # 잠정(provisional) `claude plugin eval` 스위트
 ├── .github/                  # CI 워크플로
 ├── LICENSE
-├── README.md
+├── README.md / README.ko.md
 └── CHANGELOG.md
 ```
 
